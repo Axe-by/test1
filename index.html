@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>:Жәудір & Қыдыр | Тойға шақырту</title>
+
+  <!-- Luxury fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-toggle" onclick="toggleMusic()">♫</button>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1 class="names">Жәудір & Қыдыр</h1>
+    <p class="date">14 Маусым 2026</p>
+  </div>
+</section>
+
+<!-- ORNAMENT -->
+<div class="ornament reveal-line">
+  <img src="ornament-center.svg" alt="Kazakh ornament">
+</div>
+
+<div class="section-separator reveal-separator"></div>
+
+<!-- QUOTE -->
+<section class="quote reveal">
+  <p>
+    «Екі жүрек — бір тағдыр,  
+    бір махаббат — мәңгілік өмір.»
+  </p>
+</section>
+
+<div class="section-separator reveal-separator"></div>
+
+<!-- INFO -->
+<section class="info reveal">
+  <h2>Той салтанаты</h2>
+  <p><strong>Күні:</strong> 14 Маусым 2026</p>
+  <p><strong>Уақыты:</strong> 18:00</p>
+  <p><strong>Мекенжай:</strong> Алматы қаласы, Royal Hall</p>
+</section>
+
+<div class="section-separator reveal-separator"></div>
+
+<!-- COUNTDOWN -->
+<section class="countdown reveal">
+  <div><span id="days">0</span><br>күн</div>
+  <div><span id="hours">0</span><br>сағ</div>
+  <div><span id="minutes">0</span><br>мин</div>
+  <div><span id="seconds">0</span><br>сек</div>
+</section>
+
+<div class="section-separator reveal-separator"></div>
+
+<!-- GALLERY -->
+<section class="gallery reveal">
+  <img src="img1.jpg">
+  <img src="img2.jpg">
+  <img src="img3.jpg">
+</section>
+
+<div class="section-separator reveal-separator"></div>
+
+<!-- LOCATION -->
+<section class="location reveal">
+  <h2>Мекенжай картасы</h2>
+  <div class="map-wrapper">
+    <iframe 
+      src="https://www.google.com/maps?q=Royal%20Hall%20Almaty&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<div class="section-separator reveal-separator"></div>
+
+<!-- RSVP -->
+<section class="rsvp reveal">
+  <h2>Қатысатыныңызды растаңыз</h2>
+  <form onsubmit="sendWhatsApp(event)">
+    <input type="text" id="name" required placeholder="Атыңыз">
+    <select id="status" required>
+      <option value="">Таңдаңыз</option>
+      <option>Қатысамын</option>
+      <option>Өкінішке орай келе алмаймын</option>
+    </select>
+    <button type="submit">WhatsApp арқылы жіберу</button>
+  </form>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

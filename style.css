@@ -1,0 +1,252 @@
+:root {
+  --ivory:#fdfaf6;
+  --gold:#c9b37e;
+  --text:#3a3a3a;
+}
+
+/* Custom font */
+@font-face {
+  font-family: "AsylbekWedding";
+  src: url("fonts/_AsylbekM02Shelley.kz_.ttf") format("truetype");
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--text);
+  font-family:"Playfair Display", serif;
+}
+
+/* HERO */
+.hero {
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)),
+    url("images/hero.jpg");
+  background-size:cover;
+  background-position:center;
+  position:relative;
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(
+    rgba(0,0,0,0.2),
+    rgba(0,0,0,0.65)
+  );
+}
+
+.hero-inner {
+  position:relative;
+  z-index:2;
+}
+
+.names {
+  font-family:"AsylbekWedding", cursive;
+  font-size:72px;
+  color:#e6d19c;
+  letter-spacing:2px;
+}
+
+.date {
+  color:white;
+  letter-spacing:4px;
+}
+
+/* Ornament */
+.ornament {
+  text-align:center;
+  margin:60px 0;
+}
+
+.ornament img {
+  width:200px;
+  opacity:0.85;
+}
+
+/* Quote */
+.quote {
+  text-align:center;
+  padding:80px 20px;
+  font-style:italic;
+  font-size:26px;
+  color:#8b7a4a;
+}
+
+/* Info */
+.info {
+  text-align:center;
+  padding:40px 20px;
+}
+
+.info h2,
+.location h2,
+.rsvp h2 {
+  font-family:"AsylbekWedding", cursive;
+  font-size:42px;
+  color:var(--gold);
+}
+
+.info p {
+  font-family:"Cormorant Garamond", serif;
+  font-size:18px;
+  line-height:1.8;
+}
+
+/* Countdown */
+.countdown {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:40px;
+}
+
+.countdown div {
+  background:white;
+  padding:18px 22px;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+  text-align:center;
+}
+
+.countdown span {
+  font-size:26px;
+  color:var(--gold);
+}
+
+/* Gallery */
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+  padding:40px;
+}
+
+.gallery img {
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  transition:transform .6s ease;
+}
+
+.gallery img:hover {
+  transform:scale(1.05);
+}
+
+/* LOCATION MAP – LUXURY */
+.location {
+  text-align:center;
+  padding:60px 20px;
+}
+
+.map-wrapper {
+  max-width:900px;
+  margin:40px auto 0;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.12),
+    inset 0 0 0 1px rgba(201,179,126,0.3);
+}
+
+.map-wrapper iframe {
+  width:100%;
+  height:420px;
+  border:0;
+  filter:grayscale(1) contrast(1.05) brightness(0.95);
+}
+
+/* RSVP */
+.rsvp {
+  text-align:center;
+  padding:60px 20px;
+}
+
+.rsvp input,
+.rsvp select {
+  width:100%;
+  max-width:300px;
+  padding:12px;
+  margin:10px 0;
+  font-family:"Cormorant Garamond", serif;
+}
+
+.rsvp button {
+  background:linear-gradient(135deg,#c9b37e,#b89b5e);
+  border:none;
+  padding:16px 34px;
+  color:white;
+  border-radius:40px;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+
+/* Music */
+.music-toggle {
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:var(--gold);
+  color:white;
+  border:none;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity:0;
+  transform:translateY(40px);
+  transition:1.2s ease;
+}
+
+.reveal.active {
+  opacity:1;
+  transform:none;
+}
+
+/* Ornament reveal */
+.reveal-line {
+  opacity:0;
+  transform:scaleX(0.6);
+  transition:1.4s ease;
+}
+
+.reveal-line.active {
+  opacity:1;
+  transform:scaleX(1);
+}
+
+/* Section separator */
+.section-separator {
+  width:160px;
+  height:1px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+  margin:70px auto;
+  opacity:0;
+  transform:scaleX(0);
+  transition:1.4s ease;
+}
+
+.section-separator.active {
+  opacity:1;
+  transform:scaleX(1);
+}
+
+/* Responsive */
+@media (max-width:768px) {
+  .names { font-size:42px; }
+  .countdown { flex-wrap:wrap; }
+  .map-wrapper iframe { height:280px; }
+}
